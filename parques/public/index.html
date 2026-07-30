@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Parques Nacionales</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🌲 Parques Nacionales</h1>
+    <div>
+      <span id="usuario-actual"></span>
+      <button id="btn-logout" class="btn-secundario">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Formulario para registrar / editar -->
+    <section class="panel-form">
+      <h2 id="form-titulo">Registrar parque</h2>
+      <form id="form-parque">
+        <input type="hidden" id="parque-id">
+
+        <label>Nombre</label>
+        <input type="text" id="nombre" required>
+
+        <label>País</label>
+        <input type="text" id="pais" required>
+
+        <label>Provincia / Estado</label>
+        <input type="text" id="provinciaEstado" placeholder="Opcional">
+
+        <label>Ecosistema</label>
+        <input type="text" id="ecosistema" placeholder="Ej: Bosque nuboso">
+
+        <label>Área (km²)</label>
+        <input type="number" id="areaKm2" min="0" step="any">
+
+        <label>Actividades (separadas por coma)</label>
+        <input type="text" id="actividades" placeholder="Ej: Senderismo, Avistamiento de aves">
+
+        <label>Tarifa de entrada</label>
+        <input type="number" id="tarifaEntrada" min="0" step="any">
+
+        <div class="checkbox-linea">
+          <input type="checkbox" id="visitado">
+          <label for="visitado">¿Ya lo visité?</label>
+        </div>
+
+        <label>Descripción</label>
+        <textarea id="descripcion" placeholder="Breve descripción del parque"></textarea>
+
+        <label>URL de imagen</label>
+        <input type="text" id="imagenUrl" placeholder="https://...">
+
+        <div class="form-botones">
+          <button type="submit" id="btn-guardar">Guardar</button>
+          <button type="button" id="btn-cancelar" class="btn-secundario" style="display:none;">Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Listado de parques -->
+    <section class="panel-lista">
+      <div class="filtros">
+        <input type="text" id="buscar-nombre" placeholder="Buscar por nombre...">
+        <select id="filtro-pais">
+          <option value="">Todos los países</option>
+        </select>
+        <select id="filtro-visitado">
+          <option value="">Todos</option>
+          <option value="true">Visitados</option>
+          <option value="false">No visitados</option>
+        </select>
+      </div>
+
+      <div id="lista-parques" class="grid-tarjetas">
+        <!-- Las tarjetas se generan dinámicamente -->
+      </div>
+      <p id="sin-resultados" style="display:none;">No hay parques registrados con esos filtros.</p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
